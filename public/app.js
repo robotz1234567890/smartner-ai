@@ -3,7 +3,7 @@ const input = document.getElementById("message-input");
 const messages = document.getElementById("messages");
 const welcome = document.getElementById("welcome");
 const sendButton = document.getElementById("send-button");
-const history = [];
+const history = [];\nconst moodSelect = document.getElementById("mood-select");
 
 function addMessage(role, content, extraClass = "") {
   welcome.hidden = true;
@@ -37,7 +37,7 @@ async function sendMessage(text) {
     const response = await fetch("/api/chat", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message, history: previousHistory })
+      body: JSON.stringify({ message, history: previousHistory, mood: moodSelect.value })
     });
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || "Request failed");
